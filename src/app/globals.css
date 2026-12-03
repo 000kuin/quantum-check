@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f5f2;
+  --surface: #ffffff;
+  --surface-2: #eceee9;
+  --line: #d9ddd6;
+  --ink: #111412;
+  --muted: #5b645e;
+  --exposed: #d4361b;
+  --exposed-soft: #fbe6e1;
+  --hidden: #0f7a57;
+  --hidden-soft: #def3ea;
+  --nokey: #3654c9;
+  --nokey-soft: #e3e8fb;
+  --unknown: #8a6d00;
+  --unknown-soft: #f6eed2;
+  --grid: rgba(17, 20, 18, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0c0b;
+    --surface: #121614;
+    --surface-2: #181d1a;
+    --line: #252c28;
+    --ink: #e9ede9;
+    --muted: #8c968f;
+    --exposed: #ff6a45;
+    --exposed-soft: #2a1510;
+    --hidden: #4fd6a6;
+    --hidden-soft: #0f241c;
+    --nokey: #93a8ff;
+    --nokey-soft: #161c33;
+    --unknown: #e2c25a;
+    --unknown-soft: #262010;
+    --grid: rgba(233, 237, 233, 0.045);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-exposed: var(--exposed);
+  --color-exposed-soft: var(--exposed-soft);
+  --color-hidden: var(--hidden);
+  --color-hidden-soft: var(--hidden-soft);
+  --color-nokey: var(--nokey);
+  --color-nokey-soft: var(--nokey-soft);
+  --color-unknown: var(--unknown);
+  --color-unknown-soft: var(--unknown-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.lab-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+::selection {
+  background: var(--exposed);
+  color: var(--bg);
+}
