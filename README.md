@@ -33,17 +33,19 @@ npm run build
 
 ## Deploy
 
-Live at **https://000kuin.github.io/quantum-check/**.
+Live at **https://quantumcheck.me** (GitHub Pages, custom domain; DNS at Porkbun).
 
-Every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml): tests, a static export (`next build` writes `out/`), then GitHub Pages. The workflow sets `PAGES_BASE_PATH` (here `/quantum-check`) so asset links work under the repo's sub-path. Locally it's empty, so `npm run dev` serves at `/`.
+Every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml): tests, a static export (`next build` writes `out/`), then GitHub Pages. The workflow sets `PAGES_BASE_PATH` from the Pages site address: empty for the custom domain, `/quantum-check` if the domain is ever removed and the site falls back to `000kuin.github.io/quantum-check/`. Locally it's empty, so `npm run dev` serves at `/`.
 
-To build exactly what Pages serves (PowerShell):
+DNS records for the custom domain:
 
-```powershell
-$env:PAGES_BASE_PATH = "/quantum-check"; npm run build; Remove-Item Env:PAGES_BASE_PATH
-```
+| Type | Host | Answer |
+|---|---|---|
+| A | (root) | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
+| AAAA | (root) | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 |
+| CNAME | www | 000kuin.github.io |
 
-Any other static host works too: upload `out/` (built without `PAGES_BASE_PATH` if it serves from the domain root).
+Any other static host works too: upload `out/`.
 
 ## Layout
 
