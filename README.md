@@ -33,7 +33,17 @@ npm run build
 
 ## Deploy
 
-Import the repo into Vercel (or any static host). No environment variables are needed.
+Live at **https://000kuin.github.io/quantum-check/**.
+
+Every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml): tests, a static export (`next build` writes `out/`), then GitHub Pages. The workflow sets `PAGES_BASE_PATH` (here `/quantum-check`) so asset links work under the repo's sub-path. Locally it's empty, so `npm run dev` serves at `/`.
+
+To build exactly what Pages serves (PowerShell):
+
+```powershell
+$env:PAGES_BASE_PATH = "/quantum-check"; npm run build; Remove-Item Env:PAGES_BASE_PATH
+```
+
+Any other static host works too: upload `out/` (built without `PAGES_BASE_PATH` if it serves from the domain root).
 
 ## Layout
 

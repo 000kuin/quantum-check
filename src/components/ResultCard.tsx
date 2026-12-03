@@ -23,13 +23,18 @@ function shareText(v: Verdict): string {
   }
 }
 
+/** This page's own URL, including any base path (e.g. /quantum-check/ on GitHub Pages). */
+function siteUrl(): string {
+  return `${window.location.origin}${window.location.pathname}`;
+}
+
 export function ResultCard({ verdict: v }: { verdict: Verdict }) {
   const style = LEVEL[v.level];
   const [copied, setCopied] = useState(false);
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(`${shareText(v)} ${window.location.origin}`);
+      await navigator.clipboard.writeText(`${shareText(v)} ${siteUrl()}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -38,7 +43,7 @@ export function ResultCard({ verdict: v }: { verdict: Verdict }) {
   }
 
   function post() {
-    const url = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText(v))}&url=${encodeURIComponent(window.location.origin)}`;
+    const url = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText(v))}&url=${encodeURIComponent(siteUrl())}`;
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
